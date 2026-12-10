@@ -149,32 +149,6 @@ function renderPredictionRefinement(r, row) {
 
 function displayModelText(value) {
     return String(value ?? "")
-
-        .replace(
-            /Qwen2\.5-VL-3B \+ TCE transfer/g,
-            "GRC (Qwen2.5-VL-3B) · cross-domain transfer"
-        )
-
-        .replace(
-            /DASCO \+ TCE/g,
-            "GRC (DASCO)"
-        )
-
-        .replace(
-            /Qwen \+ TCE/g,
-            "GRC (Qwen2.5-VL-3B)"
-        )
-
-        .replace(
-            /TCE-MASC/g,
-            "GRC"
-        )
-
-        .replace(
-            /No recorded TCE output/g,
-            "No recorded model output"
-        )
-
         .replace(
             /trained utility\/gate\/adapter/g,
             "trained Residual Utility Estimator, Gating Module, and Logit Residual Generator"
