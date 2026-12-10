@@ -1,7 +1,0 @@
-{
-  "passed": true,
-  "zero_init_teacher_equal": true,
-  "loss": 1.1111526489257812,
-  "grad_norm": 0.012581119313836098,
-  "gpu": "NVIDIA GeForce RTX 4080 SUPER"
-}
