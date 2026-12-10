@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>GRC</title><link rel="stylesheet" href="styles_paper_compact_v14.css?v=14"><script defer src="data/datasets.js?v=10"></script><script defer src="analytics.js?v=10"></script><script defer src="dashboard.js?v=10"></script></head>
+<body><header class="topbar"><div class="brand-icon">GRC</div><div><h1>GRC</h1><p>GRC : Gated Residual Correction for Multimodal Sentiment Analysis in Social Networks</p></div><span id="runtime-status" class="status-pill">Checking runtime…</span></header>
+<main><nav class="scenario-tabs" aria-label="Application scenarios"><button data-scenario="social"><b>01</b><span>Social Media<small>Twitter-2017</small></span></button><button data-scenario="product"><b>02</b><span>Product Reviews<small>Amazon Reviews 2023</small></span></button><button data-scenario="hotel"><b>03</b><span>Hotel Reviews<small>HAMOS</small></span></button></nav>
+<div class="toolbar"><label>Dataset<select id="dataset-select" aria-label="Dataset"></select></label><label>Model / result source<select id="model-select"><option value="dasco_live" disabled>GRC (DASCO)</option><option value="qwen_raw" disabled>GRC (Qwen2.5-VL-3B) · cross-domain transfer</option></select></label><label>Analysis view<select id="analysis-view"><option value="records">Original targets</option><option value="aspects">Aspect analyses</option></select></label><label class="upload-button">Import JSON / JSONL<input id="upload-input" type="file" accept=".json,.jsonl" hidden></label><label>Batch scope<select id="batch-scope"><option value="page">Current page</option><option value="filtered">All filtered targets</option><option value="missing">Filtered targets without output</option></select></label><button id="batch-button" class="primary">Run current page</button><button id="stop-button" hidden>Stop after current batch</button></div>
+<section class="card filter-panel" id="filter-panel" aria-label="Analysis filters">
+<div class="filter-heading"><strong>Filter & analyse</strong><span id="filter-scope" class="hint"></span><button id="reset-filters">Reset filters</button></div>
+<div class="filter-grid">
+<label>Search<input id="search-input" type="search" placeholder="Text, target, category or ID"></label>
+<label>Category<select id="category-filter"></select></label>
+<label>Target / aspect<select id="target-filter"></select></label>
+<label>Sentiment source<select id="sentiment-source"><option value="student">GRC</option><option value="teacher">Frozen Teacher</option><option value="labels">Ground truth</option></select></label>
+<label>Sentiment<select id="sentiment-filter"><option value="">All sentiments</option><option value="0">Positive</option><option value="1">Neutral</option><option value="2">Negative</option></select></label>
+<label>Prediction outcome<select id="outcome-filter"><option value="all">All outcomes</option><option value="changed">Changed prediction</option><option value="unchanged">Unchanged prediction</option><option value="corrected">Corrected · labelled only</option><option value="harmed">Harmed · labelled only</option><option value="stable_correct">Both correct · labelled only</option><option value="stable_wrong">Both wrong · labelled only</option><option value="unlabelled">Predicted · no gold label</option><option value="unpredicted">No paired output</option></select></label>
+</div>
+<div class="filter-actions"><span id="transition-filter-note" class="hint"></span><button id="export-csv">Export filtered CSV</button><button id="export-report">Export analysis JSON</button></div>
+</section>
+<details class="card aspect-builder" id="aspect-builder"><summary>Create an aspect analysis <span>Run a new target across the filtered reviews</span></summary><div class="aspect-controls"><label>Target / aspect<input id="new-aspect" maxlength="200" placeholder="e.g. packaging, service, battery"></label><label>Category (optional)<input id="new-aspect-category" maxlength="100" placeholder="e.g. Packaging"></label><button id="create-aspect" class="primary">Create targets from filtered reviews</button></div><p class="hint">One new target per distinct review in the current filter. Old predictions and gold labels are not copied. Choose Qwen raw image transfer and run the new targets. Imported or new targets stay in this page until exported or reloaded.</p></details>
+<section id="batch-panel" class="card" hidden><div class="filter-heading"><strong id="batch-title">Batch execution</strong><span id="batch-counts"></span></div><progress id="batch-progress" value="0" max="1"></progress><p id="batch-timing" class="hint"></p><details id="batch-errors" hidden><summary>Failed targets</summary><ul id="batch-error-list"></ul></details></section>
+<p id="scenario-note" class="note"></p><p id="feedback" role="status" aria-live="polite"></p>
+<section id="overview" class="overview-grid"><article class="card"><div class="heading"><div><span class="eyebrow">01 / Dataset analysis</span><h2>Dataset overview</h2></div><a id="dataset-source" target="_blank" rel="noopener">Data source ↗</a></div><div class="metrics"><div><span>Filtered targets</span><strong id="metric-total"></strong></div><div><span>Paired outputs</span><strong id="metric-predicted"></strong></div><div><span>Changed predictions</span><strong id="metric-changes"></strong></div><div><span id="accuracy-scope">GRC accuracy</span><strong id="metric-accuracy"></strong></div></div><p id="coverage-scope" class="hint"></p><div class="comparison-metrics"><div><span>Teacher accuracy</span><strong id="teacher-accuracy">—</strong></div><div><span>Accuracy change</span><strong id="accuracy-delta">—</strong></div><button id="corrected-card"><span>Corrected</span><strong id="corrected-count">—</strong></button><button id="harmed-card"><span>Harmed</span><strong id="harmed-count">—</strong></button></div><p id="f1-scope" class="hint"></p><div class="chart-heading"><h3>Sentiment distribution</h3><select id="distribution-mode" aria-label="Distribution source"><option value="labels">Ground truth</option><option value="teacher">Frozen Teacher</option><option value="student">GRC</option></select></div><div id="distribution-bars"></div><p id="distribution-scope" class="hint"></p><div class="chart-heading"><h3>Sentiment by aspect</h3><select id="group-mode" aria-label="Group by"><option value="target">Target / aspect</option><option value="category">Category</option></select></div><div id="aspect-bars" class="scroll-chart"></div><p id="metrics-scope" class="hint"></p></article>
+<article class="card records-card"><div class="heading"><div><span class="eyebrow">02 / Sample selection</span><h2>Explore records</h2></div><label class="check"><input id="paper-cases" type="checkbox">Paper cases</label></div><p id="records-scope" class="hint"></p><div class="table-head"><span>Sample / target</span><span>Text</span><span>Teacher → GRC</span></div><div id="records-table"></div><div class="pagination"><button id="prev-page">← Previous</button><span id="page-label"></span><button id="next-page">Next →</button></div></article>
+<article class="card analytics-wide"><div class="heading"><div><span class="eyebrow">03 / Model comparison</span><h2>Prediction changes & aspect performance</h2></div></div><div class="analysis-columns"><div><h3>Teacher → GRC transition matrix</h3><p class="hint">Rows: Frozen Teacher. Columns: GRC. Click a count to inspect that transition. Changes are not necessarily corrections.</p><table id="transition-matrix" class="matrix"></table><p id="transition-scope" class="hint"></p></div><div><div class="chart-heading"><h3>Confusion matrix</h3><select id="confusion-model"><option value="student">GRC</option><option value="teacher">Frozen Teacher</option></select></div><p class="hint">Rows: ground truth. Columns: prediction. Labelled targets only.</p><table id="confusion-matrix" class="matrix"></table><p id="confusion-scope" class="hint"></p></div></div>
+<div class="table-scroll"><table id="aspect-summary"><thead><tr><th>Aspect / category</th><th>Targets</th><th>Predicted</th><th>Labelled pairs</th><th>Teacher Acc.</th><th>GRC Acc.</th><th>Δ pp</th><th>Corrected</th><th>Harmed</th><th>Changed</th></tr></thead><tbody></tbody></table></div><p id="aggregate-timing" class="hint"></p><p id="provenance-scope" class="hint"></p>
+</article></section>
+<section id="detail" class="detail-grid" hidden><article class="card input-card"><div class="heading"><div><span class="eyebrow">03 / Target selection</span><h2 id="sample-id"></h2></div><button id="close-detail" aria-label="Back to dataset">← Dataset</button></div><figure><img id="sample-image" alt="Selected sample"><figcaption id="image-note"></figcaption></figure><p id="post-text" class="post-text"></p><p id="sample-source" class="hint"></p><label for="target-input">Analysis target</label><input id="target-input" list="target-options" autocomplete="off"><datalist id="target-options"></datalist><p id="target-hint" class="hint"></p><button id="run-button" class="primary">Run model →</button><button id="save-target" hidden>Save this target to aspect analyses</button></article>
+<article class="card result-card"><div class="heading"><div><span class="eyebrow">04 / Prediction & analysis</span><h2>Target-conditioned sentiment</h2></div><span id="prediction-status" class="status-pill"></span></div><div class="predictions"><div><span>Frozen Teacher</span><strong id="teacher-prediction"></strong></div><div class="accent"><span>GRC</span><strong id="tce-prediction"></strong></div><div><span>Ground truth</span><strong id="ground-truth"></strong></div></div><p id="result-note" class="note"></p><div class="chart-heading"><h3>Class probability · softmax</h3><span class="legend">■ Teacher <i>■ GRC</i></span></div><div id="probability-bars"></div>
+
+
+<section id="prediction-refinement"
+         class="refinement-panel" hidden>
+
+    <h3>Prediction Refinement</h3>
+
+    <div class="refinement-comparison">
+
+        <div class="refinement-model">
+            <span id="refine-teacher-title"></span>
+            <b id="refine-teacher-prob"></b>
+        </div>
+
+        <div class="refinement-model refined">
+            <span id="refine-student-title"></span>
+            <b id="refine-student-prob"></b>
+        </div>
+
+    </div>
+
+    <table class="refinement-table">
+        <tbody>
+            <tr>
+                <th>Probability change</th>
+                <td id="refine-probability-change"></td>
+            </tr>
+            <tr>
+                <th>Class changed</th>
+                <td id="refine-class-change"></td>
+            </tr>
+            <tr>
+                <th>Prediction outcome</th>
+                <td id="refine-outcome"></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <p id="refine-probability-label" class="hint"></p>
+
+</section>
+
+
+<details id="analysis"><summary>Correction analysis <span>Residual Utility Estimator · Gating Module · Gated Residual Correction</span></summary><div id="analysis-content"><div class="signals"><div><span>Correction-state probability</span><strong id="repair-score"></strong></div><div><span>Continuous Confidence c(h)</span><strong id="confidence-score"></strong></div><div><span>Final Correction Gate g(h)</span><strong id="gate-score"></strong></div></div><p id="gate-equation" class="equation"></p><h3>Residual Utility Estimator</h3><div id="utility-bars"></div><p id="utility-note" class="hint"></p><h3>Logit Residual Generator and Gated Residual Correction</h3><table><thead><tr><th>Class</th><th>Logit-space residual Δ(h)</th><th>Gated residual g(h)Δ(h)</th></tr></thead><tbody id="residual-table"></tbody></table><p id="internals-note" class="hint"></p><div class="chart-heading"><label for="residual-slider">Residual Scaling Analysis</label><output id="residual-value">100%</output></div><input id="residual-slider" type="range" min="0" max="100" value="100"><p id="replay-label"></p><p class="hint">Scales the fixed correction for analysis. Does not retrain the gate or change the official result.</p></div></details></article></section>
+<footer>Real records only. GRC supports GPU inference with official image tokens when connected; offline results are labelled historical. Product/hotel Qwen results are cross-domain transfer, not domain-specific fine-tuning.</footer></main></body></html>

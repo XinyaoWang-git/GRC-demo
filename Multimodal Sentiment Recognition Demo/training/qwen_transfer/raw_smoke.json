@@ -1,0 +1,106 @@
+[
+  {
+    "domain": "product",
+    "wall": 11.67514705657959,
+    "results": [
+      {
+        "id": "amazon-5",
+        "result": {
+          "teacher": [
+            27.375,
+            28.125,
+            28.25
+          ],
+          "student": [
+            27.06757354736328,
+            28.318527221679688,
+            28.41037940979004
+          ],
+          "utility": [
+            0.2480200231075287,
+            0.3033463656902313,
+            0.4486335813999176
+          ],
+          "utility_labels": [
+            "Trust",
+            "Uncertain",
+            "Repair"
+          ],
+          "confidence": 0.8734948635101318,
+          "gate": 0.391879141330719,
+          "raw_residual": [
+            -0.784493625164032,
+            0.49384623765945435,
+            0.4092564284801483
+          ],
+          "applied_residual": [
+            -0.30742669105529785,
+            0.19352804124355316,
+            0.1603790521621704
+          ],
+          "source": "Qwen2.5-VL-3B + TCE transfer \u00b7 seed 1200 \u00b7 Twitter-trained",
+          "mode": "live_raw_qwen",
+          "utility_note": "Trust / Uncertain / Repair learned from frozen teacher errors on Twitter training data. Product/hotel inference is cross-domain transfer.",
+          "internals_source": "Direct outputs: four Qwen forwards and trained utility/gate/adapter; no labels supplied",
+          "donor_image": "https://m.media-amazon.com/images/I/81FN4c0VHzL._SL800_.jpg",
+          "image_sha256": "e433b826f46dc2e94d1e4bb8a522e47228ebeb9eab353364beef5247a1ffc43b",
+          "forward_ms": 1206.9312371313572,
+          "total_ms": 3051.609341055155
+        }
+      }
+    ],
+    "elapsed_ms": 3051.711894571781
+  },
+  {
+    "domain": "hotel",
+    "wall": 2.222673177719116,
+    "results": [
+      {
+        "id": "H10028840_R00041_Q001",
+        "result": {
+          "teacher": [
+            29.25,
+            29.375,
+            27.125
+          ],
+          "student": [
+            29.200437545776367,
+            29.951488494873047,
+            26.128711700439453
+          ],
+          "utility": [
+            0.2990550696849823,
+            0.19958628714084625,
+            0.5013586282730103
+          ],
+          "utility_labels": [
+            "Trust",
+            "Uncertain",
+            "Repair"
+          ],
+          "confidence": 0.882963240146637,
+          "gate": 0.4426812529563904,
+          "raw_residual": [
+            -0.11195894330739975,
+            1.3022657632827759,
+            -2.2505786418914795
+          ],
+          "applied_residual": [
+            -0.04956212639808655,
+            0.5764886140823364,
+            -0.9962889552116394
+          ],
+          "source": "Qwen2.5-VL-3B + TCE transfer \u00b7 seed 1200 \u00b7 Twitter-trained",
+          "mode": "live_raw_qwen",
+          "utility_note": "Trust / Uncertain / Repair learned from frozen teacher errors on Twitter training data. Product/hotel inference is cross-domain transfer.",
+          "internals_source": "Direct outputs: four Qwen forwards and trained utility/gate/adapter; no labels supplied",
+          "donor_image": "https://r-xx.bstatic.com/xdata/images/xphoto/max1280x900/333201990.jpg?k=9ca446df636403e8acd3c52332f1a0e3ebe9713d0ec1e79248cf176594e3488b&o=",
+          "image_sha256": "e0fb5133089687bbc06c4d2a52ddbe8c6be2bb715c4436d836079f194f5957d4",
+          "forward_ms": 696.3130980730057,
+          "total_ms": 1632.0338621735573
+        }
+      }
+    ],
+    "elapsed_ms": 1632.1394518017769
+  }
+]
