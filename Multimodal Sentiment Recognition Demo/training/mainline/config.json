@@ -1,0 +1,35 @@
+{
+  "experiment": "tce_demo_retrain_20261204",
+  "task": "MASC",
+  "dataset": "Twitter2017",
+  "dataset_dir": "twitter17",
+  "ablation": "full",
+  "teacher_checkpoint": "assets/official_checkpoint/best_f1_77.537.pt",
+  "seeds": [
+    1200
+  ],
+  "epochs": 3,
+  "lr": 0.0005,
+  "grad_scaler_init_scale": 1024,
+  "amp_dtype": "float32",
+  "microbatch": 16,
+  "effective_batch": 128,
+  "eval_every_optimizer_steps": 10,
+  "selection": "dev Acc then Macro-F1; exact ties retain earlier",
+  "expected_aspects": {
+    "train": 3562,
+    "dev": 1176,
+    "test": 1234
+  },
+  "adapter_hidden": 96,
+  "gate_bias": -1.5,
+  "uncertain_margin": 0.2,
+  "utility_loss_weight": 0.15,
+  "teacher_kl_weight": 0.25,
+  "delta_l2_weight": 0.0001,
+  "allow_test": true,
+  "paper_report": {
+    "acc": 0.795,
+    "macro_f1": 0.769
+  }
+}

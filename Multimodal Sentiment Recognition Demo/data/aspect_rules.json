@@ -1,0 +1,42 @@
+[
+  {
+    "category": "Application",
+    "target": "application",
+    "pattern": "\\b(apply|applies|applied|applying|application|spread|spreads|blend|blends|blending|brush|bristles|drying|dried)\\b"
+  },
+  {
+    "category": "Scent",
+    "target": "scent",
+    "pattern": "\\b(smell|smells|scent|fragrance|odor|perfume)\\b"
+  },
+  {
+    "category": "Texture",
+    "target": "texture",
+    "pattern": "\\b(thick|thin|sticky|greasy|oily|texture|smooth|soft|dry|dryness)\\b"
+  },
+  {
+    "category": "Durability",
+    "target": "durability",
+    "pattern": "\\b(last|lasts|lasting|longevity|durable|durability|wear|worn|chipped|chipping|broke|broken|break|hold|holds)\\b"
+  },
+  {
+    "category": "Packaging",
+    "target": "packaging",
+    "pattern": "\\b(packaging|package|packaged|bottle|container|jar|leaked|leaking|leak|lid|cap|box|pump)\\b"
+  },
+  {
+    "category": "Value",
+    "target": "value for money",
+    "pattern": "\\b(price|priced|cost|expensive|cheap|cheaper|value|money|worth|affordable)\\b"
+  },
+  {
+    "category": "Appearance",
+    "target": "appearance",
+    "pattern": "\\b(color|colour|colors|colours|shade|look|looks|beautiful|pretty|shine|shiny|gloss|glossy|pigment|glitter)\\b"
+  },
+  {
+    "category": "Fit and comfort",
+    "target": "fit and comfort",
+    "pattern": "\\b(fit|fits|fitting|size|small|large|tight|loose|comfortable|comfort|lightweight|heavy)\\b"
+  }
+]

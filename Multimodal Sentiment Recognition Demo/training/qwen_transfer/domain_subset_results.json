@@ -1,0 +1,18 @@
+{
+  "product": {
+    "n": 100,
+    "failed": 0,
+    "labelled": 0,
+    "changed": 27
+  },
+  "hotel": {
+    "n": 100,
+    "failed": 0,
+    "labelled": 100,
+    "changed": 14,
+    "teacher_accuracy": 0.78,
+    "student_accuracy": 0.66,
+    "corrected": 1,
+    "harmed": 13
+  }
+}

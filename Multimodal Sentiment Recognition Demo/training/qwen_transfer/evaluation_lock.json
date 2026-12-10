@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "test_opened": false,
+  "selection_used_test": false,
+  "selection": {
+    "epoch": 76,
+    "loss": 13.996565520763397,
+    "acc": 0.5952380895614624,
+    "macro_f1": 0.560243011147682,
+    "n": 1176
+  },
+  "files": {
+    "config.json": "f260cad5c6a14e0fad8b66b211ae93d6c65266a9829a246e89c243d4158e0c77",
+    "train.py": "694fc54d53178141e3cd3c498d92cbda66dff686e54e9b67d51618cca0ddb183",
+    "architecture.py": "d384ceee0035950838f7fdd9f512f514a2d0d4380e5858d838552c4c355e5f77",
+    "best_adapter.pt": "90444d8b7df6b9f4af50d4f34cd41bddde69f064947d6066e8cd87542a175c58",
+    "input_manifest.json": "c4a5904de665788068899185780cfba721f6699efc2ce4d29393a4af0411f30d"
+  }
+}
